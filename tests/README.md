@@ -41,7 +41,13 @@ No Grasp allocator replacement is introduced.
 `firmware/` is a self-contained test application for both native NVS and FAT.
 Its defaults enable the SDK exception runtime and a single-core scheduler for
 the ESP32-S3 emulator. The contract tests persistence, rather than multicore
-scheduling. Build using ESP-IDF 6.1.x:
+scheduling.
+
+The fixture also selects UART0 with no secondary USB Serial/JTAG console,
+matching ESP-OS's QEMU preparation. The emulator does not implement the USB PHY
+calibration used by the SDK connection monitor.
+
+Build using ESP-IDF 6.1.x:
 
 ```sh
 idf.py -C tests/firmware -B build/firmware -DIDF_TARGET=esp32s3 \

@@ -171,6 +171,8 @@ def main() -> None:
     if any(source.suffix in {".cpp", ".h"} and source.stat().st_mtime_ns > app.stat().st_mtime_ns for source in sources):
         parser.error("The firmware predates a production/fixture change; rebuild it first")
     config = (build / "sdkconfig").read_text(encoding="utf-8")
+    if "CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y" in config or "CONFIG_USJ_ENABLE_USB_SERIAL_JTAG=y" in config:
+        parser.error("Reconfigure the QEMU fixture for UART0 with no USB Serial/JTAG console or connection monitor")
     if "CONFIG_COMPILER_CXX_EXCEPTIONS=y" not in config or not re.search(r"^CONFIG_COMPILER_CXX_EXCEPTIONS_EMG_POOL_SIZE=[1-9][0-9]*$", config, re.M):
         parser.error("The fixture requires the SDK exception runtime and a nonzero emergency pool")
     # A new exclusively owned directory and image on EVERY run. No replacement,
