@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.22)
+get_filename_component(settings_component "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+get_filename_component(peer_components "${settings_component}/.." ABSOLUTE)
+set(ESPOS_COMPONENTS_DIR "${peer_components}" CACHE PATH "Canonical peer component directories")
+set(PERSISTENT_SETTINGS_BACKEND fat CACHE STRING "Backends compiled into this example")
+set(EXTRA_COMPONENT_DIRS "${settings_component}" "${ESPOS_COMPONENTS_DIR}/grasp"
+    "${ESPOS_COMPONENTS_DIR}/fat_filesystem")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+idf_build_set_property(PERSISTENT_SETTINGS_BACKEND "${PERSISTENT_SETTINGS_BACKEND}")
+project(persistent_settings_flash_example)

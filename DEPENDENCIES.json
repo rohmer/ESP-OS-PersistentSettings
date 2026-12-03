@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "grasp": {
+    "repository": "https://github.com/rohmer/ESP-OS-Grasp.git",
+    "commit": "f12eabc1c0e7e6f57eea7bb767d563d724fc47f5",
+    "required": true
+  },
+  "fat_filesystem": {
+    "repository": "https://github.com/rohmer/ESP-OS-FatFS.git",
+    "commit": "528c57ebce5cfd26ecdaa9294a32ab6fbfb8b6ce",
+    "required_for": ["fat", "both"]
+  },
+  "sdk": {"provider": "Espressif ESP-IDF", "tested_version": "6.1.1", "nvs_component": "nvs_flash"}
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ESP-OS Persistent Settings",
+  "version": "0.1.0",
+  "implementation_license": "MIT",
+  "public_header": "PersistentSettings.h",
+  "namespace": "espos::persistent_settings",
+  "backends": ["nvs", "fat"],
+  "default_backend_mode": "both",
+  "format_version": 1,
+  "value_types": ["signed_integer", "unsigned_integer", "float", "boolean", "string", "time_of_day", "date", "timestamp", "duration"],
+  "storage": "two generation-numbered checksummed JSON snapshots",
+  "dependencies": ["grasp"],
+  "optional_dependencies": {"fat_filesystem": ["fat", "both"], "ESP-IDF nvs_flash": ["nvs", "both"]},
+  "default_limits": {"snapshot_bytes": 32768, "keys": 128, "key_bytes": 63, "string_bytes": 4096, "json_depth": 8},
+  "allocator": "Grasp: internal control state, PreferExternal JSON and serialization",
+  "sdk_requirements": {"cxx_standard": 20, "CONFIG_COMPILER_CXX_EXCEPTIONS": true},
+  "formats_or_erases_media": false,
+  "background_task": false,
+  "encryption": "plaintext JSON; NVS encryption follows caller SDK initialization"
+}

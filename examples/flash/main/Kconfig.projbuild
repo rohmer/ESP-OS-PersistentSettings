@@ -1,0 +1,9 @@
+menu "Persistent settings example"
+config SETTINGS_EXAMPLE_FORMAT_IF_MOUNT_FAILED
+    bool "Allow formatting the example FAT partition on mount failure"
+    default n
+    help
+        Explicit first-use provisioning only. This erases the selected storage
+        partition if its filesystem cannot be mounted. Leave disabled to preserve
+        an existing volume, including one that needs maintenance or recovery.
+endmenu

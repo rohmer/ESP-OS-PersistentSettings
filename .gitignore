@@ -1,0 +1,10 @@
+build/
+build-*/
+cmake-build-*/
+sdkconfig
+sdkconfig.old
+managed_components/
+__pycache__/
+*.pyc
+*.user
+.vs/
